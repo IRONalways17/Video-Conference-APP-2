@@ -74,13 +74,26 @@ function RoomPage() {
       setLocalStream(stream);
       setHasJoined(true);
       
-      // Now connect to signaling server and join room
+      // Warm up backend first, then connect
+      await warmupBackend();
       connectToSignalingServer();
       
     } catch (error) {
       console.error('❌ Error accessing media devices:', error);
       setConnectionStatus('media-error');
       alert(`Unable to access camera/microphone: ${error.message}\n\nPlease:\n1. Allow camera/mic permissions\n2. Refresh the page\n3. Try again`);
+    }
+  };
+
+  const warmupBackend = async () => {
+    console.log('🔥 Warming up backend server...');
+    setConnectionStatus('warming-up');
+    
+    try {
+      const response = await fetch(WS_URL.replace('wss://', 'https://').replace('ws://', 'http://'));
+      console.log('✅ Backend warmed up, status:', response.status);
+    } catch (error) {
+      console.log('⚠️ Backend warmup failed, but continuing...', error.message);
     }
   };
 
@@ -532,10 +545,14 @@ function RoomPage() {
               <span className={`inline-block px-2 py-1 rounded text-xs ${
                 connectionStatus === 'connected' ? 'bg-green-600 text-white' :
                 connectionStatus === 'connecting' ? 'bg-yellow-600 text-white' :
+                connectionStatus === 'warming-up' ? 'bg-blue-600 text-white' :
+                connectionStatus === 'getting-media' ? 'bg-purple-600 text-white' :
                 connectionStatus === 'error' ? 'bg-red-600 text-white' :
                 'bg-gray-600 text-white'
               }`}>
-                {connectionStatus}
+                {connectionStatus === 'warming-up' ? 'Warming up server...' : 
+                 connectionStatus === 'getting-media' ? 'Getting camera...' : 
+                 connectionStatus}
               </span>
             </div>
             <span className="text-gray-400 text-sm">

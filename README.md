@@ -1,140 +1,149 @@
 # VideoCall Hub - P2P Video Conferencing
 
-A peer-to-peer video conferencing web application that supports up to 10 users per room using WebRTC mesh architecture.
+A modern peer-to-peer video conferencing web application supporting up to 10 users per room using WebRTC mesh architecture.
 
-## Tech Stack
+## 🚀 Features
+
+- **Instant Room Creation**: Create video call rooms instantly without registration
+- **Easy Sharing**: Share room links for seamless participant joining
+- **Multi-participant Support**: Up to 10 participants per room
+- **Audio/Video Controls**: Mute/unmute audio and turn camera on/off
+- **Responsive Design**: Clean, modern UI that works on all devices
+- **P2P Architecture**: Direct peer-to-peer connections for optimal performance
+
+## 🛠 Tech Stack
 
 ### Frontend
-- React (Vite)
-- TailwindCSS
-- WebRTC
-- React Router
+- **React** (with Vite for fast development)
+- **TailwindCSS** for styling
+- **WebRTC** for peer-to-peer connections
+- **React Router** for navigation
 
 ### Backend
-- Node.js
-- Express
-- WebSocket (ws)
-- CORS
+- **Node.js** with Express
+- **WebSocket** for real-time signaling
+- **CORS** enabled for cross-origin requests
 
-## Features
+## 📋 Prerequisites
 
-- Create instant video call rooms
-- Share room links for easy joining
-- Support up to 10 participants per room
-- Mute/unmute audio
-- Turn camera on/off
-- Clean, responsive UI
-- Real-time P2P connections using WebRTC mesh
-
-## Architecture
-
-The application uses a P2P WebRTC mesh architecture where:
-- Each user connects directly to every other user in the room
-- The backend server is only used for signaling (establishing connections)
-- Media streams are exchanged directly between peers
-- STUN server (Google's public STUN) is used for NAT traversal
-
-## Local Development
-
-### Prerequisites
 - Node.js (v14 or higher)
-- npm
+- npm or yarn package manager
 
-### Backend Setup
+## 🏃‍♂️ Quick Start
+
+### 1. Clone the repository
 ```bash
-cd backend
-npm install
-npm start
+git clone https://github.com/IRONalways17/Video-Conference-APP-2.git
+cd video-conference-app
 ```
-The signaling server will run on http://localhost:3001
 
-### Frontend Setup
+### 2. Install dependencies
 ```bash
-cd frontend
+# Install root dependencies
 npm install
-npm run dev
-```
-The application will be available at http://localhost:5173
 
-## Environment Variables
-
-### Frontend
-Create a `.env` file in the frontend directory:
+# Install all project dependencies
+npm run install:all
 ```
+
+### 3. Start development servers
+```bash
+# Start backend (Terminal 1)
+npm run dev:backend
+
+# Start frontend (Terminal 2)  
+npm run dev:frontend
+```
+
+### 4. Access the application
+- Frontend: http://localhost:5173
+- Backend: http://localhost:3001
+
+## ⚙️ Environment Configuration
+
+### Frontend Environment Variables
+Create a `.env` file in the `frontend` directory:
+```env
 VITE_WS_URL=ws://localhost:3001
 ```
 
-For production, update this to your deployed backend WebSocket URL:
-```
-VITE_WS_URL=wss://your-backend.onrender.com
-```
-
-## Deployment
-
-### Frontend (Vercel)
-1. Push your code to GitHub
-2. Connect your GitHub repository to Vercel
-3. Set the root directory to `frontend`
-4. Add environment variable: `VITE_WS_URL` with your backend WebSocket URL (use wss:// for production)
-5. Deploy
-
-**Important**: The project uses TailwindCSS v3 for compatibility. If you encounter build errors, ensure your package.json has:
-```json
-"tailwindcss": "^3.4.0",
-"postcss": "^8.4.32",
-"autoprefixer": "^10.4.16"
+For production deployment:
+```env
+VITE_WS_URL=wss://your-backend-domain.com
 ```
 
-### Backend (Render)
-1. Push your code to GitHub
-2. Create a new Web Service on Render
-3. Connect your GitHub repository
-4. Set the root directory to `backend`
-5. Set build command: `npm install`
-6. Set start command: `npm start`
-7. Deploy
+## 🏗 Architecture
 
-### Common Deployment Issues
+The application uses a **P2P WebRTC mesh architecture**:
 
-1. **TailwindCSS Build Error**: Make sure you're using TailwindCSS v3, not v4
-2. **WebSocket Connection Failed**: Ensure VITE_WS_URL uses `wss://` (not `ws://`) for production
-3. **CORS Issues**: The backend is configured to accept all origins by default
+- Each user connects directly to every other user in the room
+- Backend server only handles signaling (establishing connections)
+- Media streams are exchanged directly between peers
+- Google's public STUN server handles NAT traversal
 
-## Usage
+## 📱 Usage
 
-1. Visit the homepage
-2. Click "Create New Room" to start a new video call
-3. Share the room URL with participants
-4. Participants can join by visiting the URL and clicking "Interact"
-5. Grant camera and microphone permissions when prompted
-6. Use the control buttons to mute/unmute, turn camera on/off, or leave the call
+1. **Create Room**: Visit the homepage and click "Create New Room"
+2. **Share Link**: Copy and share the room URL with participants
+3. **Join Room**: Participants click "Join Room" and grant camera/microphone permissions
+4. **Control Media**: Use the control panel to mute/unmute or toggle camera
+5. **Leave Room**: Click the leave button to exit the call
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 video-conference-app/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── HomePage.jsx
-│   │   │   ├── RoomPage.jsx
-│   │   │   ├── VideoGrid.jsx
-│   │   │   └── Controls.jsx
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── public/
-│   │   └── favicon.svg
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   ├── tailwind.config.js
-│   └── vercel.json
+│   │   │   ├── HomePage.jsx      # Landing page
+│   │   │   ├── RoomPage.jsx      # Video call room
+│   │   │   ├── VideoGrid.jsx     # Video participants display
+│   │   │   └── Controls.jsx      # Media controls
+│   │   ├── App.jsx               # Main app component
+│   │   ├── main.jsx              # Entry point
+│   │   └── index.css             # Global styles
+│   ├── public/                   # Static assets
+│   └── package.json              # Frontend dependencies
 └── backend/
-    ├── server.js
-    └── package.json
+    ├── server.js                 # WebSocket signaling server
+    └── package.json              # Backend dependencies
 ```
 
-## Credits
+## 🚀 Deployment
 
-This project is made by Aaryan Choudhary with hours of work.
+### Frontend
+Can be deployed to platforms like:
+- Vercel
+- Netlify  
+- GitHub Pages
+
+### Backend
+Can be deployed to platforms like:
+- Render
+- Railway
+- Heroku
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Author
+
+**Aaryan Choudhary**
+
+- GitHub: [@IRONalways17](https://github.com/IRONalways17)
+
+## 🙏 Acknowledgments
+
+- WebRTC community for excellent documentation
+- Google for providing free STUN servers
+- The open-source community for inspiration and tools
